@@ -1,0 +1,23 @@
+{% extends 'layouts/base.html' %}
+
+{% block content %}
+<h2>Mis Publicaciones</h2>
+<a href="{{ url_for('post.create_post') }}" class="btn btn-sm btn-primary" >Crear nuevo post</a>
+
+{% for post in posts %}
+    <article class="post">
+        <h3>{{ post['title'] }}</h3>
+        <p>{{ post['content'] }}</p>
+        <small>Publicado el {{ post['created_at'] }}</small>
+        <div class="actions">
+            <a href="{{ url_for('post.edit_post', post_id=post['id']) }}" class="btn btn-sm btn-warning">Editar</a>
+            <form method="POST" action="{{ url_for('post.delete_post', post_id=post['id']) }}" style="display:inline;">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('¿Eliminar este post?')">Eliminar</button>
+            </form>
+        </div>
+        <hr>
+    </article>
+{% else %}
+    <p>No has publicado nada aún.</p>
+{% endfor %}
+{% endblock %}

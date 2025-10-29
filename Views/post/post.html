@@ -1,0 +1,14 @@
+{% extends 'layouts/base.html' %}
+
+{% block content %}
+<h2>{{ action }} Publicación</h2>
+<form method="POST">
+    <label for="title" class="form-label">Título:</label>
+    <input type="text" class="form-control" name="title" value="{{ post['title'] if post else '' }}" required>
+
+    <label for="content" class="form-label">Contenido:</label>
+    <textarea name="content" class="form-control" required>{{ post['content'] if post else '' }}</textarea>
+
+    <button type="submit" class="btn btn-primary">{{ action }}</button>
+</form>
+{% endblock %}

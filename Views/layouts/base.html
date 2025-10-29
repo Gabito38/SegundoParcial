@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('dashboard_controller.index') }}">Blog App</a>
+            <div class="navbar-nav me-auto">
+                <a class="nav-link" href="{{ url_for('post.index') }}">Inicio</a>
+                {% if session.get('user_id') %}
+                <a class="nav-link" href="{{ url_for('post.dashboard') }}">Dashboard</a>
+                <a class="nav-link" href="{{ url_for('auth_controller.logout') }}">Cerrar sesión</a>
+                <span>Hola, {{ session.get('username') }}</span>
+                {% else %}
+                <a class="nav-link" href="{{ url_for('auth_controller.login') }}">Login</a>
+                <a class="nav-link" href="{{ url_for('auth_controller.register') }}">Registro</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+  <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2025 - Tecnologías Emergentes II</p>
+    </footer>
+</body>
+</html>
